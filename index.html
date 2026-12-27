@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Why Ladder — a tutor that only asks questions</title>
+        <meta
+            name="description"
+            content="A Socratic tutor that never explains. Each reply is cut down to one question in code, so the learner climbs with their own thinking."
+        />
+        <link rel="stylesheet" href="style.css" />
+        <script
+            src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"
+            defer
+        ></script>
+    </head>
+    <body>
+        <header class="top">
+            <div class="top-inner">
+                <a class="brand" href="./">Why<span>Ladder</span></a>
+                <polli-connect budget="5" expiry="7" models="text"></polli-connect>
+            </div>
+        </header>
+
+        <main class="shell">
+            <section class="hero">
+                <p class="eyebrow">A tutor that never gives the answer</p>
+                <h1>Climb by questions.</h1>
+                <p class="lede">
+                    Why Ladder never explains. Every tutor reply is cut down to one question
+                    before you see it, so the thinking stays yours. Answer each rung and watch
+                    your own idea grow.
+                </p>
+            </section>
+
+            <section id="start-panel" class="card start" aria-label="Start a climb">
+                <form id="start-form" novalidate>
+                    <label for="topic">What do you want to understand?</label>
+                    <input
+                        id="topic"
+                        name="topic"
+                        type="text"
+                        maxlength="120"
+                        autocomplete="off"
+                        placeholder="Why is the sky blue?"
+                    />
+                    <div class="chips" id="topic-chips" aria-label="Example topics"></div>
+
+                    <label for="starter">What do you think so far? A guess is fine.</label>
+                    <textarea
+                        id="starter"
+                        name="starter"
+                        rows="3"
+                        maxlength="600"
+                        placeholder="I think the sky is blue because…"
+                    ></textarea>
+
+                    <div class="row">
+                        <button id="start" class="primary" type="submit">
+                            Start climbing
+                        </button>
+                        <button id="example-btn" class="ghost" type="button">
+                            See a recorded example
+                        </button>
+                    </div>
+                    <p id="start-note" class="note" role="status"></p>
+                </form>
+                <ul class="rules">
+                    <li>The tutor only asks. Statements, hints and answers are removed in code.</li>
+                    <li>One question per turn. Tap “Smaller question” when a rung is too high.</li>
+                    <li>At the end you write the explanation. The tutor only asks how to test it.</li>
+                </ul>
+            </section>
+
+            <section id="session" class="session" aria-label="Climb" hidden>
+                <div class="talk">
+                    <div class="topic-bar">
+                        <span class="topic-tag" id="topic-tag"></span>
+                        <button id="conclude-btn" class="ghost small" type="button">
+                            I think I get it
+                        </button>
+                    </div>
+
+                    <div id="chat" class="chat" aria-live="polite"></div>
+
+                    <div id="status" class="status" role="status"></div>
+
+                    <form id="conclusion-form" class="conclusion" hidden>
+                        <label for="conclusion-text">
+                            Explain it in your own words. The tutor will ask one question to
+                            test it.
+                        </label>
+                        <textarea
+                            id="conclusion-text"
+                            rows="3"
+                            maxlength="600"
+                            placeholder="Now I would say…"
+                        ></textarea>
+                        <div class="row">
+                            <button type="submit" class="primary">Read my answer</button>
+                            <button type="button" id="conclusion-cancel" class="ghost">
+                                Keep answering questions
+                            </button>
+                        </div>
+                    </form>
+
+                    <form id="answer-form" class="composer" hidden>
+                        <label class="sr-only" for="answer">Your answer</label>
+                        <input
+                            id="answer"
+                            name="answer"
+                            type="text"
+                            maxlength="600"
+                            autocomplete="off"
+                            placeholder="Your answer…"
+                        />
+                        <button id="send" class="primary" type="submit">Send</button>
+                    </form>
+
+                    <div class="tools">
+                        <button id="smaller" class="ghost small" type="button">
+                            Smaller question
+                        </button>
+                        <span id="tools-example" class="note" hidden>
+                            This is a recorded example. Start over to climb with the live tutor.
+                        </span>
+                    </div>
+                    <p class="footnote">
+                        Model: <code>openai/gpt-5.4-nano</code> (free, quest credit). Paid by
+                        your own Pollen balance through Pollinations Connect. Nothing is stored.
+                    </p>
+                </div>
+
+                <aside class="ladder-card" aria-label="Your ladder">
+                    <div class="ladder-head">
+                        <h2>Your ladder</h2>
+                        <span id="rung-count" class="rung-count">0 rungs</span>
+                    </div>
+                    <ol id="ladder" class="ladder"></ol>
+                    <button id="restart" type="button" class="ghost small">Start over</button>
+                </aside>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>Thinking, one question at a time.</span>
+            <a href="https://pollinations.ai/?ref=why-ladder">Built with Pollinations</a>
+            <a href="https://github.com/pollinations/pollinations/issues/23941">Quest #23941</a>
+        </footer>
+
+        <script type="module" src="app.js"></script>
+    </body>
+</html>

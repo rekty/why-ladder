@@ -1,0 +1,9 @@
+{
+    "name": "why-ladder",
+    "private": true,
+    "type": "module",
+    "description": "A Socratic tutor that only asks questions. Built for Pollinations quest #23941.",
+    "scripts": {
+        "test": "node --test"
+    }
+}
